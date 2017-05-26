@@ -8,7 +8,7 @@ A naive way to determine any field of view would be to check each tile one by on
 
 ## Simple example, bodies-only
 
-![Example 1](https://raw.githubusercontent.com/sbj42/wally-fov/master/img/example1.png)
+![Example 1](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-example1.png)
 
 The smirking yellow guy is the player.  The red and orange boxes are the bodies.  Blue lines represent the angles that bound the shadows.  Blue shaded regions represent the shadows themselves.  Dark shaded tiles are not in the field of view (i.e. not seen by the player).  The dashed blue lines will take some explaining.
 
@@ -20,7 +20,7 @@ The 2D grid can occasionally create some unexpected artifacts.  Look at the two 
 
 ## Adjacent bodies
 
-![Example 2](https://raw.githubusercontent.com/sbj42/wally-fov/master/img/example2.png)
+![Example 2](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-example2.png)
 
 Here we see what happens when bodies are adjacent to one another.  The three red blocks in a row on the south-west side form a kind of wall because their occlusion angles overlap.  This is a normal way to make walls in a field-of-view algorithm without explicit wall support.
 
@@ -30,7 +30,7 @@ In the top-right, this means the player can see beyond the diagonally-adjacent b
 
 ## Walls
 
-![Example 3](https://raw.githubusercontent.com/sbj42/wally-fov/master/img/example3.png)
+![Example 3](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-example3.png)
 
 When you add a wall to a map in WallyFOV, you specify a tile and a compass direction.  It will automatically add the corresponding wall on the other side.
 
@@ -40,19 +40,27 @@ Unlike the case of diagonally-adjacent bodies, there will never be a small crack
 
 ## Walls and bodies
 
-![Example 4](https://raw.githubusercontent.com/sbj42/wally-fov/master/img/example4.png)
+![Example 4](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-example4.png)
 
 This example shows some cases where walls and bodies interact.  A wall diagonally-adjacent to a body (such as the orange block here) will leave a narrow crack, just as in the body-body case.  But here, note that only one side of that crack (the one on the body side) has the dashed line, which changes which tiles on the other side are visible.
 
 ## Warps
 
-To be described.
+![Example 5](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-example5.png)
 
 ## Warps and walls and bodies
 
+![Example 6](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-example6.png)
+
 ## Warps and more warps
 
+![Example 7](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-example7.png)
+
 ## Useful warp scenarios
+
+![Usage Example 1](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-usage-example1.png)
+
+![Usage Example 2](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-usage-example2.png)
 
 ## See also
 
