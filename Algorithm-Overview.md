@@ -58,7 +58,11 @@ This example shows some cases where walls and bodies interact.  A wall diagonall
 
 ## Useful warp scenarios
 
+### Stairs
+
 ![Usage Example 1](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-usage-example1.png)
+
+### Tunnel
 
 ![Usage Example 2](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-usage-example2.png)
 
