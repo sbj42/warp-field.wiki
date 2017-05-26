@@ -1,6 +1,6 @@
 # WarpField Algorithm Overview
 
-This is an extension to the simpler [WallyFOV](https://github.com/sbj42/warp-field) shadow-casting algorithm.
+This is an extension to the simpler [WallyFOV](https://github.com/sbj42/wally-fov) shadow-casting algorithm.
 
 This is an algorithm for computing which tiles can be seen by a player in a 2D grid, where some of the tiles contain a _body_ (an object that obstructs vision and nearly fills the tile), where there are some _walls_ occupying the edges between tiles, and where some edges are _warps_ (a.k.a. portals) to another location on another grid.
 
@@ -68,4 +68,5 @@ This example shows some cases where walls and bodies interact.  A wall diagonall
 
 ## See also
 
-[Roguebasin's pages on field-of-vision](http://www.roguebasin.com/index.php?title=Field_of_Vision)
+* [Roguebasin's pages on field-of-vision](http://www.roguebasin.com/index.php?title=Field_of_Vision)
+* [WallyFOV](https://github.com/sbj42/wally-fov), the non-portal version of this algorithm
