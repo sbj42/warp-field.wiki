@@ -66,19 +66,39 @@ The 45-degree angle heading southwest tends to choose the teal map.  In this cas
 
 ![Example 6](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-example6.png)
 
+This example shows various cases where warps interact with walls and bodies.  Let's start with the north warp.  The wall on the west side is in the white map, so it blocks the rays that don't go through the warp.  That's why the location just to the north is assigned to the red map:  That boundary passes right down the middle, so normally the side with the fewest warp transitions (the white side) would be selected, but those white-map rays are blocked by the wall.
+
+The wall on the east side of the north warp is in the red map.  That wall isn't visible to the player (because the locations on either side are assigned to the white map), but it blocks some warped rays.
+
+The body cases on the east side are similar.  The southern body is in the white map, so it blocks the unwarped rays.  Without the warp, it would block the location southeast of that body, but rays passing through the warp don't see a body there.
+
+The location to the east of the eastern body would be assigned to the red map if not for that body.  The body is in the red map, and blocks warped rays from reaching the center of that location.  So WarpField chooses the rays that get closest to the center, which are the unwarped rays passing just counterclockwise of the warp.
+
+The edges of warps can cause some confusion, especially when it makes tiles from two different maps look like they are adjacent.  That's why it's generally a good idea to put obstacles on the sides of warps, like the walls on either side of the western warps.  Walls like that (the longer the better) cast shadows that can help the user to spot the warp transitions.
+
 ## Warps and more warps
 
 ![Example 7](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-example7.png)
 
+This example shows what happens when rays pass through and near multiple warps.  WarpField allows as many warps as you want.  On the west side, the red map contains warps to the yellow map, which contains warps to the teal map.
+
+On the north side, the teal warp (found in the red map) is only slightly visible, but it's enough to generate a ray that hits the center of the location two to the north, so that's assigned to the teal map.  The location just north of the teal warp is not in the teal map, because the warp boundary just crosses the center of that location, and the unwarped rays have a lower warp count.
+
 ## Useful warp scenarios
+
+Here are some more practical warp examples:
 
 ### Stairs
 
 ![Usage Example 1](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-usage-example1.png)
 
+This shows an example of a staircase taking the player up (or down) to another floor of a building.  When the player looks down the stairwell, they see through the warp to the other floor - tiles they couldn't see before they looked through the warp.  Passing through the warp, they can see more of the red room.
+
 ### Tunnel
 
 ![Usage Example 2](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-usage-example2.png)
+
+Here's an example of a tunnel passing underneath an area.  When the player nears the tunnel opening, they can begin to see tiles on the inside of the tunnel (including a wall in the tunnel which they couldn't see before).  Once they are lined up with the tunnel entrance they can see all the way down the tunnel, and then seamlessly walk inside.
 
 ## See also
 
