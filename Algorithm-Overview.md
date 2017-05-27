@@ -32,7 +32,7 @@ In the top-right, this means the player can see beyond the diagonally-adjacent b
 
 ![Example 3](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-example3.png)
 
-When you add a wall to a map in WallyFOV, you specify a tile and a compass direction.  It will automatically add the corresponding wall on the other side.
+When you add a wall to a map in WallyFOV, you specify a tile and a compass direction.  It will automatically add the corresponding wall on the other side, unless you specify otherwise.
 
 While bodies do not fill the entire tile, walls do fill the entire edge.  This is represented in the above diagram by the blue lines without the dashed lines beside them.  The wall just to the east of the player in this diagram covers a slightly wider angle than the body just to the easy of the player in the first diagram.  That small extra width is enough to put more tiles into shadow.
 
@@ -47,6 +47,20 @@ This example shows some cases where walls and bodies interact.  A wall diagonall
 ## Warps
 
 ![Example 5](https://raw.githubusercontent.com/sbj42/warp-field/master/doc/fov-example5.png)
+
+A warp connects the opposite edges of two tiles in two (possibly different) maps.  For instance, it can connect the north edge of one tile with the south edge of another tile.  In this example image, the colored regions indicate different maps that are visible from the point of view of the player.  The striped edges with arrows on them indicate warps.  A warp always points in one direction.  If you want the player to be able to see back through the warp they traversed, you need to add another warp in the new map, back to the first one.
+
+WarpField computes which map each visible location belongs to.  Here the player can see the red map through the warp to the north.  Sometimes a location might belong to more than one map.  For instance, look at the location two north and two east of the player.  The south edge of that location can be seen directly, and the east edge can be seen through the red warp.  WarpField decides which map to choose based on the ranges of angles that can see it, using the following order of precedence:
+
+1. Choose a range of angles containing the center of the location, if there is one.
+2. Otherwise take the two ranges closest to the center that reach any part of the location.  If one is closer than the other, choose that one.
+3. Otherwise, if they have passed through different numbers of warps, choose the range that has passed through the fewest warps.
+4. Otherwise, if they have different map ids, choose the one with the "lowest" id.
+5. Otherwise they're equivalent, choose arbitrarily.
+
+All the locations along the 45-degree angle heading southeast are in the white map, since that involves fewer map changes than the angles passing through the yellow warp.
+
+The 45-degree angle heading southwest tends to choose the teal map.  In this case the angles going through the purple warp have the same number of warps (1), but the teal map has a "lower" map id.
 
 ## Warps and walls and bodies
 
